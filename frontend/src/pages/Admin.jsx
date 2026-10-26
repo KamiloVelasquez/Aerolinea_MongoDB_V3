@@ -284,14 +284,27 @@ export default function Admin() {
             automáticamente las nuevas reservas de MongoDB.
           </p>
 
-          <iframe
-            title="Power BI externo"
-            src={POWERBI_URL}
-            width="100%"
-            height="541"
-            style={{ border: 0 }}
-            allowFullScreen
-          />
+          <div
+            style={{
+              width: '100%',
+              height: '92vh',
+              minHeight: 860,
+              maxHeight: 'calc(100vh - 80px)',
+              marginTop: 8,
+              borderRadius: 16,
+              overflow: 'hidden',
+              boxShadow: '0 12px 30px rgba(0,0,0,0.12)',
+            }}
+          >
+            <iframe
+              title="Power BI externo"
+              src={POWERBI_URL}
+              width="100%"
+              height="100%"
+              style={{ border: 0, display: 'block' }}
+              allowFullScreen
+            />
+          </div>
         </>
       )}
     </section>
