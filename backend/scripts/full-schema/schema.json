@@ -1,0 +1,228 @@
+{
+  "aeropuertos": {
+    "columns": {
+      "id_aeropuerto": "int NOT NULL AUTO_INCREMENT,",
+      "nombre": "varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,",
+      "ciudad": "varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "pais": "varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "codigo_iata": "char(3) COLLATE utf8mb4_unicode_ci DEFAULT NULL,"
+    },
+    "primary": [
+      "id_aeropuerto"
+    ],
+    "foreign": [],
+    "auto": "id_aeropuerto"
+  },
+  "reservas": {
+    "columns": {
+      "id_reserva": "int NOT NULL AUTO_INCREMENT,",
+      "id_pasajero": "int DEFAULT NULL,",
+      "id_vuelo": "int DEFAULT NULL,",
+      "id_tarifa": "int DEFAULT NULL,",
+      "fecha_reserva": "date DEFAULT NULL,",
+      "estado_actual": "varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,"
+    },
+    "primary": [
+      "id_reserva"
+    ],
+    "foreign": [
+      [
+        "id_pasajero",
+        "pasajeros",
+        "id_pasajero"
+      ],
+      [
+        "id_tarifa",
+        "tarifas",
+        "id_tarifa"
+      ],
+      [
+        "id_vuelo",
+        "vuelos",
+        "id_vuelo"
+      ]
+    ],
+    "auto": "id_reserva"
+  },
+  "historial_estados": {
+    "columns": {
+      "id_historial": "int NOT NULL AUTO_INCREMENT,",
+      "id_reserva": "int DEFAULT NULL,",
+      "estado": "varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "fecha_cambio": "datetime DEFAULT NULL,",
+      "observaciones": "text COLLATE utf8mb4_unicode_ci,"
+    },
+    "primary": [
+      "id_historial"
+    ],
+    "foreign": [
+      [
+        "id_reserva",
+        "reservas",
+        "id_reserva"
+      ]
+    ],
+    "auto": "id_historial"
+  },
+  "pasajeros": {
+    "columns": {
+      "id_pasajero": "int NOT NULL AUTO_INCREMENT,",
+      "nombre": "varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "apellido": "varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "email": "varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "telefono": "varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "fecha_nacimiento": "date DEFAULT NULL,"
+    },
+    "primary": [
+      "id_pasajero"
+    ],
+    "foreign": [],
+    "auto": "id_pasajero"
+  },
+  "tripulacion": {
+    "columns": {
+      "id_tripulacion": "int NOT NULL AUTO_INCREMENT,",
+      "nombre": "varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "rol": "varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,"
+    },
+    "primary": [
+      "id_tripulacion"
+    ],
+    "foreign": [],
+    "auto": "id_tripulacion"
+  },
+  "tarifas": {
+    "columns": {
+      "id_tarifa": "int NOT NULL AUTO_INCREMENT,",
+      "tipo_tarifa": "varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "descripcion": "text COLLATE utf8mb4_unicode_ci,",
+      "precio": "decimal(10,2) DEFAULT NULL,",
+      "condiciones": "text COLLATE utf8mb4_unicode_ci,"
+    },
+    "primary": [
+      "id_tarifa"
+    ],
+    "foreign": [],
+    "auto": "id_tarifa"
+  },
+  "aviones": {
+    "columns": {
+      "id_avion": "int NOT NULL AUTO_INCREMENT,",
+      "modelo": "varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "capacidad": "int DEFAULT NULL,"
+    },
+    "primary": [
+      "id_avion"
+    ],
+    "foreign": [],
+    "auto": "id_avion"
+  },
+  "rutas": {
+    "columns": {
+      "id_ruta": "int NOT NULL AUTO_INCREMENT,",
+      "id_aeropuerto_origen": "int DEFAULT NULL,",
+      "id_aeropuerto_destino": "int DEFAULT NULL,",
+      "distancia_km": "decimal(10,2) DEFAULT NULL,"
+    },
+    "primary": [
+      "id_ruta"
+    ],
+    "foreign": [
+      [
+        "id_aeropuerto_destino",
+        "aeropuertos",
+        "id_aeropuerto"
+      ],
+      [
+        "id_aeropuerto_origen",
+        "aeropuertos",
+        "id_aeropuerto"
+      ]
+    ],
+    "auto": "id_ruta"
+  },
+  "pagos": {
+    "columns": {
+      "id_pago": "int NOT NULL AUTO_INCREMENT,",
+      "id_reserva": "int DEFAULT NULL,",
+      "monto": "decimal(10,2) DEFAULT NULL,",
+      "fecha_pago": "date DEFAULT NULL,",
+      "metodo_pago": "varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+      "estado_pago": "varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,"
+    },
+    "primary": [
+      "id_pago"
+    ],
+    "foreign": [
+      [
+        "id_reserva",
+        "reservas",
+        "id_reserva"
+      ]
+    ],
+    "auto": "id_pago"
+  },
+  "usuarios": {
+    "columns": {
+      "id": "int NOT NULL AUTO_INCREMENT,",
+      "nombre": "varchar(100) DEFAULT NULL,",
+      "email": "varchar(150) DEFAULT NULL,",
+      "password": "varchar(255) DEFAULT NULL,",
+      "rol": "varchar(20) DEFAULT 'user',"
+    },
+    "primary": [
+      "id"
+    ],
+    "foreign": [],
+    "auto": "id"
+  },
+  "vuelos": {
+    "columns": {
+      "id_vuelo": "int NOT NULL AUTO_INCREMENT,",
+      "id_avion": "int DEFAULT NULL,",
+      "id_ruta": "int DEFAULT NULL,",
+      "fecha_salida": "date DEFAULT NULL,",
+      "hora_salida": "time DEFAULT NULL,",
+      "duracion_minutos": "int DEFAULT NULL,"
+    },
+    "primary": [
+      "id_vuelo"
+    ],
+    "foreign": [
+      [
+        "id_avion",
+        "aviones",
+        "id_avion"
+      ],
+      [
+        "id_ruta",
+        "rutas",
+        "id_ruta"
+      ]
+    ],
+    "auto": "id_vuelo"
+  },
+  "vuelo_tripulacion": {
+    "columns": {
+      "id_vuelo": "int NOT NULL,",
+      "id_tripulacion": "int NOT NULL,"
+    },
+    "primary": [
+      "id_vuelo",
+      "id_tripulacion"
+    ],
+    "foreign": [
+      [
+        "id_tripulacion",
+        "tripulacion",
+        "id_tripulacion"
+      ],
+      [
+        "id_vuelo",
+        "vuelos",
+        "id_vuelo"
+      ]
+    ],
+    "auto": null
+  }
+}

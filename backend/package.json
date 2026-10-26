@@ -1,0 +1,29 @@
+{
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test test/*.test.js",
+    "db:init": "node scripts/init.js",
+    "migrate:check": "node scripts/full-schema/cli.js check",
+    "migrate:apply": "node scripts/full-schema/cli.js apply",
+    "migrate:verify": "node scripts/full-schema/cli.js verify"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.23.2",
+    "mongodb": "^6.20.0"
+  },
+  "name": "aerolinea-mongodb-api",
+  "version": "3.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.2.3"
+  },
+  "type": "commonjs"
+}
