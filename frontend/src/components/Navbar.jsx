@@ -6,9 +6,17 @@ function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('theme') === 'dark',
+  );
   const [showInfoDropdown, setShowInfoDropdown] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, toggleLang, t } = useContext(LanguageContext);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
 
   useEffect(() => {
     const stored = localStorage.getItem('user');
@@ -179,11 +187,24 @@ function Navbar() {
             </li>
 
             {user && user.rol === 'admin' && (
-              <li>
-                <Link to="/admin" className={`nav-link ${isActive('/admin')}`} onClick={closeMobileMenu}>
-                  ⚙️ Admin
-                </Link>
-              </li>
+              <>
+                <li>
+                  <Link to="/admin" className={`nav-link ${isActive('/admin')}`} onClick={closeMobileMenu}>
+                    ⚙️ Admin
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    className="nav-link theme-toggle"
+                    onClick={() => setDarkMode((enabled) => !enabled)}
+                    aria-label={darkMode ? 'Activar modo claro' : 'Activar modo oscuro'}
+                    aria-pressed={darkMode}
+                  >
+                    {darkMode ? '☀️ Modo claro' : '🌙 Modo oscuro'}
+                  </button>
+                </li>
+              </>
             )}
           </ul>
 
