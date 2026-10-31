@@ -187,25 +187,24 @@ function Navbar() {
             </li>
 
             {user && user.rol === 'admin' && (
-              <>
-                <li>
-                  <Link to="/admin" className={`nav-link ${isActive('/admin')}`} onClick={closeMobileMenu}>
-                    ⚙️ Admin
-                  </Link>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="nav-link theme-toggle"
-                    onClick={() => setDarkMode((enabled) => !enabled)}
-                    aria-label={darkMode ? 'Activar modo claro' : 'Activar modo oscuro'}
-                    aria-pressed={darkMode}
-                  >
-                    {darkMode ? '☀️ Modo claro' : '🌙 Modo oscuro'}
-                  </button>
-                </li>
-              </>
+              <li>
+                <Link to="/admin" className={`nav-link ${isActive('/admin')}`} onClick={closeMobileMenu}>
+                  ⚙️ Admin
+                </Link>
+              </li>
             )}
+
+            <li>
+              <button
+                type="button"
+                className="nav-link theme-toggle"
+                onClick={() => setDarkMode((enabled) => !enabled)}
+                aria-label={darkMode ? 'Activar modo claro' : 'Activar modo oscuro'}
+                aria-pressed={darkMode}
+              >
+                {darkMode ? '☀️ Modo claro' : '🌙 Modo oscuro'}
+              </button>
+            </li>
           </ul>
 
           <div className="nav-right">

@@ -6,6 +6,12 @@ import DateRangePicker from '../components/DateRangePicker';
 
 import { API } from '../api';
 
+const destinosDestacados = [
+  { destino: 'Madrid', img: '/dest_madrid.png' },
+  { destino: 'Miami', img: '/dest_miami.png' },
+  { destino: 'París', img: '/dest_paris.png' },
+];
+
 function Home() {
   const [tarifas, setTarifas] = useState([]);
   const [vueloElegido, setVueloElegido] = useState(null);
@@ -126,11 +132,27 @@ function Home() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const getDestinationImage = (destination = '') => {
+    const normalizedDestination = destination
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+
+    if (normalizedDestination.includes('madrid')) return '/dest_madrid.png';
+    if (normalizedDestination.includes('miami')) return '/dest_miami.png';
+    if (normalizedDestination.includes('paris')) return '/dest_paris.png';
+    return '/hero_sky.png';
+  };
+
   // Promociones predefinidas tipo AeroViajes con imágenes reales y desplazamiento dinámico
-  const ofertasDestacadasAll = vuelos.filter(v => v.fecha_salida >= new Date().toISOString().slice(0,10)).slice(0,7).map(v => ({...v, img: '/hero_sky.png'}));
+  const ofertasDestacadasAll = vuelos
+    .filter(v => v.fecha_salida >= new Date().toISOString().slice(0, 10))
+    .slice(0, 7)
+    .map(v => ({ ...v, img: getDestinationImage(v.destino) }));
 
   // Mostrar 3 ofertas desplazadas según el punto activo del carrusel
   const ofertasDestacadas = ofertasDestacadasAll.slice(activeDot, activeDot + 3);
+  const totalPaginasOfertas = Math.ceil(ofertasDestacadasAll.length / 3);
 
   return (
     <>
@@ -353,55 +375,85 @@ function Home() {
           {/* Left Side — Ofertas destacadas */}
           <div>
             <div id="ofertas-section">
-              <h2 className="section-title">{t('home.featuredOffers')}</h2>
+              <h2 className="section-title">
+                {ofertasDestacadasAll.length > 0
+                  ? t('home.featuredOffers')
+                  : t('home.featuredDestinations')}
+              </h2>
 
-              <div className="offers-grid">
-                {ofertasDestacadas.map((item) => (
-                  <div className="offer-card" key={item.id}>
-                    <div className="offer-img-container">
-                      <img src={item.img} alt={item.destino} className="offer-img" loading="eager" />
-                    </div>
-                    <div className="offer-body">
-                      <div className="offer-route">{item.origen} → {item.destino}</div>
-                      <div className="offer-price-row">
-                        <span className="offer-price-label">{item.fecha_salida}</span>
-                        <span className="offer-price-val">Tarifa a elegir</span>
+              {loading ? (
+                <p>{t('home.loadingFlights')}</p>
+              ) : ofertasDestacadasAll.length > 0 ? (
+                <>
+                  <div className="offers-grid">
+                    {ofertasDestacadas.map((item) => (
+                      <div className="offer-card" key={item.id}>
+                        <div className="offer-img-container">
+                          <img src={item.img} alt={item.destino} className="offer-img" loading="eager" />
+                        </div>
+                        <div className="offer-body">
+                          <div className="offer-route">{item.origen} → {item.destino}</div>
+                          <div className="offer-price-row">
+                            <span className="offer-price-label">{item.fecha_salida}</span>
+                            <span className="offer-price-val">Tarifa a elegir</span>
+                          </div>
+                          <button
+                            className="offer-btn-book"
+                            onClick={() => {
+                              reservar(item.id);
+                            }}
+                          >
+                            {t('home.reserve')}
+                          </button>
+                        </div>
                       </div>
+                    ))}
+                  </div>
+
+                  {totalPaginasOfertas > 1 && (
+                    <div className="pagination-row">
                       <button
-                        className="offer-btn-book"
-                        onClick={() => {
-                          reservar(item.id);
-                        }}
+                        className="arrow-circle-btn"
+                        onClick={() => setActiveDot(prev => Math.max(0, prev - 1))}
+                        aria-label="Ofertas anteriores"
                       >
-                        {t('home.reserve')}
+                        ‹
+                      </button>
+                      {Array.from({ length: totalPaginasOfertas }, (_, idx) => (
+                        <button
+                          key={idx}
+                          className={`dot-btn ${activeDot === idx ? 'active' : ''}`}
+                          onClick={() => setActiveDot(idx)}
+                          aria-label={`Página ${idx + 1} de ofertas`}
+                        ></button>
+                      ))}
+                      <button
+                        className="arrow-circle-btn"
+                        onClick={() => setActiveDot(prev => Math.min(totalPaginasOfertas - 1, prev + 1))}
+                        aria-label="Ofertas siguientes"
+                      >
+                        ›
                       </button>
                     </div>
+                  )}
+                </>
+              ) : error ? null : (
+                <>
+                  <p>{t('home.noUpcomingFlights')}</p>
+                  <div className="offers-grid">
+                    {destinosDestacados.map((item) => (
+                      <div className="offer-card" key={item.destino}>
+                        <div className="offer-img-container">
+                          <img src={item.img} alt={item.destino} className="offer-img" loading="eager" />
+                        </div>
+                        <div className="offer-body">
+                          <div className="offer-route">{item.destino}</div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-
-              {/* Pagination Controls */}
-              <div className="pagination-row">
-                <button
-                  className="arrow-circle-btn"
-                  onClick={() => setActiveDot(prev => Math.max(0, prev - 1))}
-                >
-                  ‹
-                </button>
-                {[0, 1, 2, 3, 4].map(idx => (
-                  <button
-                    key={idx}
-                    className={`dot-btn ${activeDot === idx ? 'active' : ''}`}
-                    onClick={() => setActiveDot(idx)}
-                  ></button>
-                ))}
-                <button
-                  className="arrow-circle-btn"
-                  onClick={() => setActiveDot(prev => Math.min(4, prev + 1))}
-                >
-                  ›
-                </button>
-              </div>
+                </>
+              )}
             </div>
 
             {/* Todos los vuelos de la base de datos */}
